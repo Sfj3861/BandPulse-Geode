@@ -2,14 +2,16 @@
 #include <Geode/modify/PlayLayer.hpp>
 
 #include <chrono>
+#include <cstddef>
 #include <string>
 
 #if defined(__ANDROID__)
+#include <cerrno>
+#include <cstring>
 #include <fcntl.h>
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <unistd.h>
-#include <cstring>
 #endif
 
 using namespace geode::prelude;
@@ -28,7 +30,7 @@ class $modify(BandPulsePlayLayer, PlayLayer) {
 
     void postUpdate(float dt) {
         PlayLayer::postUpdate(dt);
-        auto* fields = m_fields.self();
+        auto* fields = m_fields.operator->();
 
 #if defined(__ANDROID__)
         pollBandPulse(fields);
@@ -41,8 +43,8 @@ class $modify(BandPulsePlayLayer, PlayLayer) {
             if (fields->label) {
                 fields->label->setScale(0.45f);
                 fields->label->setAnchorPoint({1.f, 0.5f});
-                fields->label->setPosition({CCDirector::sharedDirector()->getWinSize().width - 14.f,
-                                            CCDirector::sharedDirector()->getWinSize().height - 24.f});
+                auto size = CCDirector::sharedDirector()->getWinSize();
+                fields->label->setPosition({size.width - 14.f, size.height - 24.f});
                 this->addChild(fields->label, 9999);
             }
         }

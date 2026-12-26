@@ -11,6 +11,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Install Android NDK and Ninja
+        uses: android-actions/setup-android@v3
+        with:
+          ndk-version: "28.2.13676358"
+
+      - name: Install Ninja
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build
+
       - name: Build Android64 Geode mod
         id: geode
         uses: geode-sdk/build-geode-mod@main
@@ -18,8 +29,10 @@ jobs:
           sdk: given
           target: Android64
           android-ndk-version: "28.2.13676358"
+
       - name: Upload Geode package
         uses: actions/upload-artifact@v4
         with:
           name: BandPulse-android64
           path: ${{ steps.geode.outputs.build-output }}/*.geode
+          if-no-files-found: error

@@ -1,0 +1,11 @@
+{
+  "geode": "v6.2.0",
+  "gd": {
+    "android": "2.2091"
+  },
+  "id": "sfj3861.bandpulse",
+  "name": "BandPulse",
+  "version": "v0.1.0",
+  "developer": "Sfj3861",
+  "description": "Displays live heart-rate readings from the BandPulse Android companion app."
+}

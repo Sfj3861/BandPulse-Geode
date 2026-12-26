@@ -30,7 +30,7 @@ class $modify(BandPulsePlayLayer, PlayLayer) {
 
     void postUpdate(float dt) {
         PlayLayer::postUpdate(dt);
-        auto* fields = m_fields->;
+        auto* fields = m_fields.self();
 
 #if defined(__ANDROID__)
         pollBandPulse(fields);
